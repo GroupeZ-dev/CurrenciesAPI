@@ -106,7 +106,13 @@ val generateVersionProperties by tasks.registering {
 }
 
 tasks.withType<com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar> {
-    archiveClassifier.set("") // Écrase le JAR de base par le fat jar
+    archiveClassifier.set("") // Le fat jar est le JAR principal
+}
+
+// Le JAR simple ne doit pas écrire le même fichier que le fat jar : sinon Gradle refuse la
+// publication quand `build` et `publish` tournent dans la même invocation (implicit dependency).
+tasks.jar {
+    archiveClassifier.set("plain")
 }
 
 tasks.build {
