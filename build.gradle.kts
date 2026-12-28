@@ -53,7 +53,7 @@ dependencies {
     compileOnly("io.lettuce:lettuce-core:6.4.0.RELEASE")
     compileOnly("su.nightexpress.excellenteconomy:ExcellentEconomy:2.8.0")
 
-    compileOnly("fr.maxlego08.menu:zmenu-api:1.1.0.6")
+    compileOnly("fr.maxlego08.menu:zmenu-api:1.2.0.0")
 
     compileOnly(files("libs/bt-api-3.14.6.jar"))
     compileOnly(files("libs/MySQLTokens.jar"))
