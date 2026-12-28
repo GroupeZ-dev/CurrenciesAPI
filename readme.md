@@ -108,7 +108,7 @@ The `createProvider` method should be used to instantiate the provider for the f
 
 Here are the parameter types required for each provider:
 
-- **ZMENUITEMS**: `Plugin`, `File`, `String` (The `String` represents the path in the YAML file, and it must end with a `.`)
+- **ZMENUITEMS**: `Plugin`, `File`, `String` (The `String` represents the path in the YAML file, and it must end with a `.`), or `Plugin`, `MenuItem`. Since 1.0.16 this provider needs zMenu 1.2.0.0 or newer (use CurrenciesAPI 1.0.15 with zMenu 1.1.x)
 - **ITEM**: `Plugin`, `ItemStack`
 
 To create a provider instance, call the `createProvider` method with the correct parameter types for the specific currency. For example:

@@ -1,7 +1,7 @@
 package fr.traqueur.currencies.providers;
 
-import fr.maxlego08.menu.api.InventoryManager;
-import fr.maxlego08.menu.api.MenuItemStack;
+import fr.maxlego08.menu.api.item.MenuItem;
+import fr.maxlego08.menu.api.menu.MenuService;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -14,15 +14,15 @@ import java.util.UUID;
 
 public class ZMenuItemProvider extends ItemProvider {
 
-    private final MenuItemStack menuItemStack;
+    private final MenuItem menuItemStack;
 
     public ZMenuItemProvider(Plugin plugin, File file, String path) {
         super(plugin, null);
-        InventoryManager inventoryManager = plugin.getServer().getServicesManager().getRegistration(InventoryManager.class).getProvider();
-        this.menuItemStack = inventoryManager.loadItemStack(YamlConfiguration.loadConfiguration(file), path, file);
+        MenuService menuService = plugin.getServer().getServicesManager().getRegistration(MenuService.class).getProvider();
+        this.menuItemStack = menuService.getPlugin().getItemStackService().load(YamlConfiguration.loadConfiguration(file), path, file);
     }
 
-    public ZMenuItemProvider(Plugin plugin, MenuItemStack menuItemStack) {
+    public ZMenuItemProvider(Plugin plugin, MenuItem menuItemStack) {
         super(plugin, null);
         this.menuItemStack = menuItemStack;
     }
